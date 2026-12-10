@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALIGN — Ruang Tumbuh dan Kemandirian Diri</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="logo">A</div>
+  <h1>ALIGN</h1>
+  <p>Ruang tumbuh dan mengenal kemandirian diri</p>
+</header>
+<main class="wrap">
+  <section id="chooseRole" class="auth-card card">
+    <h2>Selamat datang di ALIGN!</h2>
+    <p class="muted">Pilih ruang sesuai peranmu untuk melanjutkan.</p>
+    <div class="role-grid">
+      <button class="role-card" id="chooseStudent" type="button">
+        <strong id="studentRoleTitle">Memeriksa akun siswa...</strong>
+        <span id="studentRoleDescription">Sebentar, ALIGN sedang memeriksa sesi pada perangkat ini.</span>
+      </button>
+      <button class="role-card" id="chooseTeacher" type="button">
+        <strong>Masuk sebagai Guru BK</strong>
+        <span>Gunakan akun Guru BK yang sudah terdaftar.</span>
+      </button>
+    </div>
+    <p id="globalStatus" class="status hidden" role="status"></p>
+    <div class="notice">Jika akun siswa sudah terdaftar pada perangkat ini, pilih “Lanjutkan sebagai Siswa”. Kode akses hanya digunakan saat pendaftaran pertama.</div>
+  </section>
+
+  <section id="studentLogin" class="auth-card card hidden">
+    <button class="btn-secondary" id="backStudent" type="button">← Kembali</button>
+    <h2>Daftar ke ruang siswa</h2>
+    <p class="muted">Halaman ini hanya untuk siswa yang belum pernah mendaftar pada perangkat ini. Masukkan nama dan kode akses dari Guru BK.</p>
+    <form id="studentForm">
+      <label for="studentName">Nama lengkap</label>
+      <input id="studentName" maxlength="100" required placeholder="Nama siswa">
+      <label for="studentCode">Kode akses</label>
+      <input id="studentCode" maxlength="14" autocapitalize="characters" required placeholder="ALN-XXXXXXXXXX">
+      <button id="studentSubmit" type="submit">Daftar dengan Kode Akses</button>
+    </form>
+    <p id="studentStatus" class="status hidden" role="status"></p>
+  </section>
+
+  <section id="teacherLogin" class="auth-card card hidden">
+    <button class="btn-secondary" id="backTeacher" type="button">← Kembali</button>
+    <h2>Masuk sebagai Guru BK</h2>
+    <p class="muted">Gunakan email dan password akun Guru BK.</p>
+    <form id="teacherForm">
+      <label for="teacherEmail">Email</label>
+      <input id="teacherEmail" type="email" autocomplete="username" required>
+      <label for="teacherPassword">Password</label>
+      <input id="teacherPassword" type="password" autocomplete="current-password" required>
+      <button id="teacherSubmit" type="submit">Masuk</button>
+    </form>
+    <p id="teacherStatus" class="status hidden" role="status"></p>
+  </section>
+</main>
+<footer class="footer">ALIGN · ALIN LISNAWATI GROUP NAVIGATION</footer>
+<script src="app.js"></script>
+</body>
+</html>
